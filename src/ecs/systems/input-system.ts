@@ -2,8 +2,7 @@ import { ECS } from "../ecs"
 import { System } from "./system"
 
 import { InputComponent } from '../components/input-component';
-import { Component, ComponentClass } from "../components/component";
-import { Entity } from "../entity";
+import { ComponentClass } from "../components/component";
 import { Globals } from "../../globals";
 
 export type GamepadButton = number;

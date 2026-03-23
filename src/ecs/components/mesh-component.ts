@@ -1,5 +1,6 @@
 import { Box3, Object3D, Vector3 } from "three";
 import { Component, ComponentData } from "./component";
+// @ts-ignore - client-only, only used in browser
 import { Game } from "../../client/game";
 import { AssetManager } from "../../shared/asset-manager";
 import { GLTF } from "three/examples/jsm/loaders/GLTFLoader";

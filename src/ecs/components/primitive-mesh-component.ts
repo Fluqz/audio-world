@@ -1,6 +1,5 @@
-import { Box3, Mesh, Vector3 } from "three";
+import { Box3, Mesh, Vector3, Scene } from "three";
 import { ComponentData } from "./component";
-import { Game } from "../../client/game";
 import { GLTF } from "three/examples/jsm/loaders/GLTFLoader";
 import { Primitive, PrimitiveFactory, PrimitiveOptions } from "../primitive-factory";
 import { MaterialFactory, Materials } from "../../shared/data/material-factory";
@@ -18,17 +17,19 @@ export class PrimitiveMeshComponent<TPrimitive extends Primitive, TOptions exten
     materialTag: Materials
 
     gltf: GLTF
+    private scene?: Scene
 
-    constructor(data: { primitive: TPrimitive, options: TOptions, materialTag: Materials }) {
+    constructor(data: { primitive: TPrimitive, options: TOptions, materialTag: Materials, scene?: Scene }) {
         super()
 
         this.primitive = data.primitive
         this.materialTag = data.materialTag
         this.options = data.options
+        this.scene = data.scene
 
         this.object = this.loadPrimitive(this.primitive, this.options, this.materialTag)
 
-        if(this.object) Game.i.renderManager.scene.add(this.object) // WHERE TO PUT THIS? ECS? SYSTEM?
+        if(this.object && this.scene) this.scene.add(this.object)
     }
 
     loadPrimitive(primitive: TPrimitive, options: TOptions, materialTag: Materials) {

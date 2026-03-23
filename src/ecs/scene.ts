@@ -1,3 +1,4 @@
+// @ts-ignore - client-only, only used in browser
 import { SceneData, SceneEntityData } from "../client/scene-manager";
 import { Component, ComponentClass } from "./components/component";
 import { NameComponent } from "./components/name-component";

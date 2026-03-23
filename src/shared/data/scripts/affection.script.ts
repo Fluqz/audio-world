@@ -6,7 +6,7 @@ import { TransformationComponent } from "../../../ecs/components/transformation-
 import { Entity } from "../../../ecs/entity";
 import { Script } from "../../../ecs/components/script-component";
 import { AudibleRadiusComponent } from "../../../ecs/components/audio/audible-radius-component";
-import { MeshComponent } from "../../../ecs/components/mesh-component";
+import { MeshComponent } from "../../../client/ecs-systems/components/mesh-component";
 
 const lineMaterial = new LineDashedMaterial()
 

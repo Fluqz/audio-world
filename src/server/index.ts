@@ -36,11 +36,10 @@ io.on('connection', (socket) => {
   const player = world.createPlayer(socket.id);
 
   // Notify all clients about new player
-  io.emit('player:joined', {
-    id: player.id,
-    position: player.position,
-    rotation: player.rotation,
-  });
+  const playerState = world.getPlayerState(player.id);
+  if (playerState) {
+    io.emit('player:joined', playerState);
+  }
 
   // Handle player input
   socket.on('player:input', (inputData: InputMessage) => {

@@ -4,9 +4,9 @@ import * as Tone from 'tone'
 
 import { Globals } from '../globals'
 
-import { AnimationSystem } from '../ecs/systems/animation-system'
+import { AnimationSystem } from './ecs-systems/animation-system'
 import { AudioSystem } from '../ecs/systems/audio-system'
-import { RenderSyncSystem } from '../ecs/systems/render-sync-system'
+import { RenderSyncSystem } from './ecs-systems/render-sync-system'
 import { ScriptSystem } from '../ecs/systems/script-system'
 
 import { ECS } from '../ecs/ecs'
@@ -24,7 +24,7 @@ import { Scene } from '../ecs/scene'
 import { SceneManager } from './scene-manager'
 import { defaultActionMap, InputSystem } from '../ecs/systems/input-system'
 import { ThirdPersonMovementSystem } from '../ecs/systems/third-person-movement-system'
-import { CameraFollowSystem } from '../ecs/systems/camera-follow-system'
+import { CameraFollowSystem } from './ecs-systems/camera-follow-system'
 import { AudioListenerSystem } from '../ecs/systems/audio-listener-system'
 import { NetworkManager } from './network-manager'
 import { NetworkSystem } from '../ecs/systems/network-system'
@@ -253,7 +253,7 @@ export class Game {
         
         this.ecs.registerSystem(new ScriptSystem())
 
-        this.ecs.registerSystem(new AudioSystem(this.octree))
+        this.ecs.registerSystem(new AudioSystem(this.octree, Game.master))
         this.ecs.registerSystem(new AudioListenerSystem())
 
         // Setup network callbacks

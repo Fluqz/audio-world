@@ -1,7 +1,7 @@
 import { Vector3 } from 'three';
 import { Component } from './component';
 import { ECS } from '../ecs';
-import { ActionMap } from '../systems/input-system';
+// ActionMap is in input-system which is client-only
 
 export class InputComponent implements Component {
     __componentBrand: true; // Marker field - Typescritp structural overlap compromise

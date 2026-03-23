@@ -16,7 +16,7 @@ import { OscillatorComponent } from "../../ecs/components/audio/oscillator-compo
 import { ECS } from "../../ecs/ecs";
 import { InputComponent } from "../../ecs/components/input-component";
 import { MovementComponent } from "../../ecs/components/movement-component";
-import { PrimitiveMeshComponent } from "../../ecs/components/primitive-mesh-component";
+import { PrimitiveMeshComponent } from "../../client/ecs-systems/components/primitive-mesh-component";
 import { SpherePrimitive, SphereOptions, LathePrimitive, LatheOptions, CuboidPrimitive, CuboidOptions } from "../../ecs/primitive-factory";
 import { RigidbodyComponent } from "../../ecs/components/rigidbody-component";
 import { PlayerComponent } from "../../ecs/components/audio/player-component";

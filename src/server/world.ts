@@ -1,40 +1,55 @@
 import { PlayerState, WorldState, EntityState, InputMessage } from '../shared/network';
+import { ECS } from '../ecs/ecs';
+import { TransformationComponent } from '../ecs/components/transformation-component';
+import { VelocityComponent } from '../ecs/components/velocity-component';
+import { RigidbodyComponent } from '../ecs/components/rigidbody-component';
+import { InputComponent } from '../ecs/components/input-component';
+import { MovementComponent } from '../ecs/components/movement-component';
+import { TagComponent } from '../ecs/components/tag-component';
+import { Vector3, Quaternion } from 'three';
+import { ServerMovementSystem } from './systems/server-movement-system';
+import { ServerPhysicsSystem } from './systems/physics-system';
 
 export interface ServerPlayer {
   id: string;
-  position: { x: number; y: number; z: number };
-  rotation: { x: number; y: number; z: number };
-  velocity: { x: number; y: number; z: number };
-  input: {
-    forward: boolean;
-    backward: boolean;
-    left: boolean;
-    right: boolean;
-    jump: boolean;
-  };
+  entityId: number; // Link to ECS entity
 }
 
 export class World {
   private players = new Map<string, ServerPlayer>();
+  private ecs: ECS;
   private tick = 0;
   private static readonly TICK_RATE = 60; // 60 ticks per second
-  private static readonly MOVE_SPEED = 5;
 
-  constructor() {}
+  constructor() {
+    this.ecs = new ECS();
+    
+    // Register server-side systems (order matters: movement -> physics)
+    this.ecs.registerSystem(new ServerMovementSystem());
+    this.ecs.registerSystem(new ServerPhysicsSystem());
+  }
 
   createPlayer(playerId: string): ServerPlayer {
+    // Create ECS entity with necessary components
+    const entityId = this.ecs.createEntityWithComponents([
+      new TransformationComponent(),
+      new VelocityComponent(),
+      new RigidbodyComponent(),
+      new InputComponent(),
+      new MovementComponent(),
+      new TagComponent({ tagName: 'player'}),
+    ]);
+
+    // Set initial position
+    const transform = this.ecs.getComponent(entityId, TransformationComponent);
+    if (transform) {
+      transform.position = new Vector3(0, 1, 0);
+      transform.quaternion = new Quaternion();
+    }
+
     const player: ServerPlayer = {
       id: playerId,
-      position: { x: 0, y: 1, z: 0 },
-      rotation: { x: 0, y: 0, z: 0 },
-      velocity: { x: 0, y: 0, z: 0 },
-      input: {
-        forward: false,
-        backward: false,
-        left: false,
-        right: false,
-        jump: false,
-      },
+      entityId,
     };
 
     this.players.set(playerId, player);
@@ -42,60 +57,39 @@ export class World {
   }
 
   removePlayer(playerId: string): void {
-    this.players.delete(playerId);
+    const player = this.players.get(playerId);
+    if (player) {
+      this.ecs.destroyEntity(player.entityId);
+      this.players.delete(playerId);
+    }
   }
 
   handleInput(playerId: string, input: InputMessage): void {
     const player = this.players.get(playerId);
-    if (player) {
-      player.input = input.input;
+    if (!player) return;
+
+    const inputComponent = this.ecs.getComponent(player.entityId, InputComponent);
+    if (inputComponent) {
+      inputComponent.keys = input.input;
+      
+      // Update direction based on input keys
+      inputComponent.direction.set(0, 0, 0);
+      if (input.input.forward) inputComponent.direction.z -= 1;
+      if (input.input.backward) inputComponent.direction.z += 1;
+      if (input.input.left) inputComponent.direction.x -= 1;
+      if (input.input.right) inputComponent.direction.x += 1;
+      
+      if (inputComponent.direction.lengthSq() > 0) {
+        inputComponent.direction.normalize();
+      }
+
+      inputComponent.isRunning = input.input.forward && input.input.left;
     }
   }
 
   update(deltaTime: number): void {
     this.tick++;
-
-    // Update player positions based on input
-    for (const player of this.players.values()) {
-      this.updatePlayer(player, deltaTime);
-    }
-  }
-
-  private updatePlayer(player: ServerPlayer, deltaTime: number): void {
-    const moveSpeed = World.MOVE_SPEED;
-    
-    // Reset velocity each frame
-    player.velocity.x = 0;
-    player.velocity.z = 0;
-
-    // Calculate movement direction based on input
-    if (player.input.forward) {
-      player.velocity.z -= moveSpeed;
-    }
-    if (player.input.backward) {
-      player.velocity.z += moveSpeed;
-    }
-    if (player.input.left) {
-      player.velocity.x -= moveSpeed;
-    }
-    if (player.input.right) {
-      player.velocity.x += moveSpeed;
-    }
-
-    // Apply gravity (simple)
-    player.velocity.y -= 9.81 * deltaTime;
-    
-    // Update position
-    player.position.x += player.velocity.x * deltaTime;
-    player.position.y += player.velocity.y * deltaTime;
-    player.position.z += player.velocity.z * deltaTime;
-    // console.log('update world',player.input, player.id, player.position);
-
-    // Keep player above ground
-    if (player.position.y < 0) {
-      player.position.y = 0;
-      player.velocity.y = 0;
-    }
+    this.ecs.update(deltaTime);
   }
 
   getPlayers(): ServerPlayer[] {
@@ -106,13 +100,35 @@ export class World {
     return this.players.get(playerId);
   }
 
-  serializeState(): WorldState {
+  getPlayerState(playerId: string): PlayerState | undefined {
+    const player = this.players.get(playerId);
+    if (!player) return undefined;
+
+    const transform = this.ecs.getComponent(player.entityId, TransformationComponent);
+    if (!transform) return undefined;
+
     return {
-      players: this.getPlayers().map(p => ({
-        id: p.id,
-        position: p.position,
-        rotation: p.rotation,
-      })),
+      id: player.id,
+      position: {
+        x: transform.position.x,
+        y: transform.position.y,
+        z: transform.position.z,
+      },
+      rotation: {
+        x: transform.quaternion.x,
+        y: transform.quaternion.y,
+        z: transform.quaternion.z,
+      },
+    };
+  }
+
+  serializeState(): WorldState {
+    const players = this.getPlayers()
+      .map((p) => this.getPlayerState(p.id))
+      .filter((p): p is PlayerState => p !== undefined);
+
+    return {
+      players,
       entities: [], // TODO: Add static entities
       tick: this.tick,
     };

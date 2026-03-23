@@ -1,7 +1,6 @@
 import { System } from "./system";
 import { TransformationComponent } from "../components/transformation-component";
 import { ECS } from '../ecs';
-import { Game } from "../../client/game";
 import * as Tone  from "tone";
 import { Octree } from "../octree";
 import { OscillatorComponent } from "../components/audio/oscillator-component";
@@ -14,19 +13,19 @@ import { Component, ComponentClass } from "../components/component";
 export class AudioSystem extends System {
 
     public octree: Octree
+    private master: Tone.Volume
 
     public static mindB: number = -80
     public static maxdB: number = 0
-
-    // Master should not be in game should it?
-    private get master() { return Game.master }
 
     components: ComponentClass<any>[] = [TransformationComponent, AudibleRadiusComponent]
 
     entities: Map<Entity, [TransformationComponent, AudibleRadiusComponent]> = new Map()
 
-    constructor(octree: Octree) {
+    constructor(octree: Octree, master: Tone.Volume) {
         super()
+        this.octree = octree
+        this.master = master
     }
 
 

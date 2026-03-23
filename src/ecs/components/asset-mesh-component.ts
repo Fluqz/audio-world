@@ -1,6 +1,5 @@
-import { Box3, Object3D, Vector3 } from "three";
+import { Box3, Object3D, Vector3, Scene } from "three";
 import { Component, ComponentData } from "./component";
-import { Game } from "../../client/game";
 import { AssetManager } from "../../shared/asset-manager";
 import { GLTF } from "three/examples/jsm/loaders/GLTFLoader";
 import { Utils } from "../../shared/util/utils";
@@ -12,17 +11,21 @@ export class AssetMeshComponent extends MeshComponent {
     path: string
     
     gltf: GLTF
+    private scene?: Scene
 
-    constructor(data: { path: string }) {
+    constructor(data: { path: string; scene?: Scene }) {
         super()
 
         this.path = data.path
+        this.scene = data.scene
 
         this.object = new Object3D()
         this.object.matrixAutoUpdate = false
         this.object.name = 'mesh-component'
 
-        Game.i.renderManager.scene.add(this.object)
+        if (this.scene) {
+            this.scene.add(this.object)
+        }
 
         this.loadModel(this.path)
     }
