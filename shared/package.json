@@ -1,0 +1,8 @@
+{
+  "name": "@audio-game/shared",
+  "dependencies": {
+    "@types/three": "^0.185.4",
+    "three": "^0.185.1",
+    "tone": "^15.1.22"
+  }
+}

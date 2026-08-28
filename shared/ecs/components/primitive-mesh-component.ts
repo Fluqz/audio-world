@@ -1,0 +1,53 @@
+import { Box3, Mesh, Vector3, Scene } from "three";
+import { ComponentData } from "./component";
+import { Primitive, PrimitiveFactory, PrimitiveOptions } from "../../util/primitive-factory";
+import { MeshComponent } from "./mesh-component";
+import { MaterialFactory, Materials } from "../../util/material-factory";
+
+
+export class PrimitiveMeshComponent<TPrimitive extends Primitive, TOptions extends PrimitiveOptions> extends MeshComponent {
+
+    primitive: TPrimitive
+
+    // object: Mesh migrate
+
+    options: TOptions
+
+    materialTag: Materials
+
+    // gltf: GLTF migrate
+    private scene?: Scene
+
+    constructor(data: { primitive: TPrimitive, options: TOptions, materialTag: Materials, scene?: Scene }) {
+        super()
+
+        this.primitive = data.primitive
+        this.materialTag = data.materialTag
+        this.options = data.options
+        this.scene = data.scene
+
+        this.object = this.loadPrimitive(this.primitive, this.options, this.materialTag)
+
+        if(this.object && this.scene) this.scene.add(this.object)
+    }
+
+    loadPrimitive(primitive: TPrimitive, options: TOptions, materialTag: Materials) {
+
+        const mesh = PrimitiveFactory.create(primitive, options)
+
+        console.log('materialtag', materialTag)
+        mesh.material = MaterialFactory.create(materialTag)
+
+        return mesh
+    }
+
+    serialize(): ComponentData {
+
+        return {
+            
+            primitive: this.primitive,
+            options: this.options,
+            materialTag: this.materialTag,
+        }
+    }
+}
