@@ -1,0 +1,151 @@
+import { AudibleRadiusComponent } from "@shared/ecs/components/audio/audible-radius-component";
+import { MeshComponent } from "@shared/ecs/components/mesh-component";
+import { Script } from "@shared/ecs/components/script-component";
+import { TransformationComponent } from "@shared/ecs/components/transformation-component";
+import { ECS } from "@shared/ecs/ecs";
+import { Entity } from "@shared/ecs/entity";
+import { BufferGeometry, Line, LineDashedMaterial, Mesh, ShaderMaterial, Vector2, Vector3 } from "three";
+import { Game } from "../game/core/game";
+import { Utils } from "@shared/util/utils";
+
+const lineMaterial = new LineDashedMaterial()
+
+const p1 = new Vector3()
+const p2 = new Vector3()
+const p3 = new Vector3()
+const p4 = new Vector3()
+const p5 = new Vector3()
+
+const n = new Vector3()
+
+let distance = 0
+
+const randomNormal = () => {
+
+    n.set(Math.random() * .1, Math.random() * .1, Math.random() * .1)
+    n.multiplyScalar(distance / 25)
+
+    return n
+}
+
+/** Script class that draws lines from the player to the entity that runs this script. */
+export class AffectionScript implements Script {
+    
+    private player: Entity
+    private playerTransform: TransformationComponent
+    private transform: TransformationComponent
+    private audibleRange: AudibleRadiusComponent
+    private graphics: MeshComponent
+
+    private points: Vector3[]
+    private geometry: BufferGeometry
+    private color: number
+
+    private line: Line
+
+    private entitySize: Vector3
+
+    public start(entity: Entity, ecs: ECS) {
+            
+        const [p, [pTransform]] = ecs.getTaggedEntity<[TransformationComponent]>('player', TransformationComponent)
+        this.player = p
+
+        this.playerTransform = pTransform
+        this.transform = ecs.getComponent(entity, TransformationComponent)
+        this.audibleRange = ecs.getComponent(entity, AudibleRadiusComponent)
+        this.graphics = ecs.getComponent(entity, MeshComponent)
+
+        this.color = Utils.getRndColor()
+        this.color = 0xFFFFFF // Show color white when far away and colorfull when close
+
+        this.points = [ p1, p2, p3, p4, p5 ]
+
+        this.geometry = new BufferGeometry().setFromPoints(this.points)
+
+        let m = lineMaterial.clone()
+        m.color.setHex(this.color)
+        this.line = new Line(this.geometry, m)
+
+        const g = ecs.getComponent(entity, MeshComponent)
+        this.entitySize = g.getSize()
+
+        distance = this.playerTransform.position.distanceTo(this.transform.position)
+    }
+
+    update(entity: Entity, ecs: ECS) {
+
+        const [p, [pTransform]] = ecs.getTaggedEntity('player', TransformationComponent)
+        this.player = p
+
+        this.playerTransform = pTransform
+        this.transform = ecs.getComponent(entity, TransformationComponent)
+        this.audibleRange = ecs.getComponent(entity, AudibleRadiusComponent)
+        this.graphics = ecs.getComponent(entity, MeshComponent)
+
+        // return
+        distance = this.playerTransform.position.distanceTo(this.transform.position)
+
+        // Out of range
+        if(distance > this.audibleRange.radius) {
+
+            // Game.world.scene.remove(line)
+
+            if(this.graphics.object.userData.affection_script_inRange == true) {
+
+                this.graphics.object.userData.affection_script_inRange = false
+                this.graphics.object.userData.affection_script_updateColor = true
+                Game.i.renderManager.scene.remove(this.line)
+            }
+
+            if(!this.graphics.object.userData.affection_script_inRange && this.graphics.object.userData.affection_script_updateColor) {
+
+                this.graphics.object.traverse(o => {
+
+                    if(o instanceof Mesh && o.material && o.material.uniforms) {
+                        
+                        if(o.userData.color) o.material.uniforms.color.value.setHex(o.userData.color)
+                    }
+                })
+            }
+        }
+        else { // In range
+
+            p1.copy(this.transform.position).setY(this.entitySize.y)
+            p2.copy(this.transform.position).add(randomNormal())
+            p3.copy(p2).add(randomNormal())
+            p4.copy(p3).add(randomNormal())
+            p5.copy(this.playerTransform.position).setY(.3)
+        
+            this.geometry.setFromPoints(this.points)
+
+            // Game.world.scene.add(line)
+
+            if(!this.graphics.object.userData.affection_script_inRange) {
+
+                this.graphics.object.userData.affection_script_inRange = true
+                this.graphics.object.userData.affection_script_updateColor = true
+                Game.i.renderManager.scene.add(this.line)
+            }
+
+            if(this.graphics.object.userData.affection_script_inRange && this.graphics.object.userData.affection_script_updateColor) {
+
+                this.graphics.object.userData.affection_script_updateColor = false
+
+                this.graphics.object.traverse(o => {
+
+                    if(o instanceof Mesh && o.material && !(o.material instanceof ShaderMaterial)  && o.material.uniforms) {
+                        
+                        // o.userData.color = o.material.uniforms.color
+                        o.material.color.setHex(this.color)
+                        // o.material.auniforms.color.value.setHex(color)
+                    }
+                })
+            }
+        }
+    }
+
+    dispose() {
+
+        Utils.dispose(this.line)
+    }
+}

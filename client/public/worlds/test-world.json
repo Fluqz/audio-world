@@ -1,0 +1,416 @@
+{
+  "version": 1,
+  "id": "test-world",
+  "name": "Test World",
+  "seed": 12345,
+  "objects": [
+    {
+      "id": "tree-001",
+      "prefab": "tree",
+      "transform": {
+        "position": {
+          "x": 10,
+          "y": 0,
+          "z": 10
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "audio": {
+        "source": {
+          "type": "oscillator",
+          "oscillator": {
+            "waveform": "sine",
+            "frequency": 220
+          }
+        },
+        "volume": 0.5,
+        "radius": 30,
+        "loop": true
+      }
+    },
+    {
+      "id": "tree-002",
+      "prefab": "tree",
+      "transform": {
+        "position": {
+          "x": 35,
+          "y": 0,
+          "z": 25
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.382683,
+          "z": 0,
+          "w": 0.92388
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "audio": {
+        "source": {
+          "type": "oscillator",
+          "oscillator": {
+            "waveform": "triangle",
+            "frequency": 330
+          }
+        },
+        "volume": 0.4,
+        "radius": 25,
+        "loop": true
+      }
+    },
+    {
+      "id": "tree-001",
+      "prefab": "tree",
+      "transform": {
+        "position": {
+          "x": 70,
+          "y": 0,
+          "z": 15
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.707107,
+          "z": 0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.5,
+          "y": 1.2,
+          "z": 1.5
+        }
+      },
+      "audio": {
+        "source": {
+          "type": "oscillator",
+          "oscillator": {
+            "waveform": "square",
+            "frequency": 110
+          }
+        },
+        "volume": 0.3,
+        "radius": 20,
+        "loop": true
+      }
+    },
+    {
+      "id": "tree-003",
+      "prefab": "tree",
+      "transform": {
+        "position": {
+          "x": 120,
+          "y": 0,
+          "z": 20
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 0.9,
+          "y": 1.1,
+          "z": 0.9
+        }
+      },
+      "audio": {
+        "source": {
+          "type": "oscillator",
+          "oscillator": {
+            "waveform": "sine",
+            "frequency": 440
+          }
+        },
+        "volume": 0.4,
+        "radius": 30,
+        "loop": true
+      }
+    },
+    {
+      "id": "tree-004",
+      "prefab": "tree",
+      "transform": {
+        "position": {
+          "x": 180,
+          "y": 0,
+          "z": 40
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.258819,
+          "z": 0,
+          "w": 0.965926
+        },
+        "scale": {
+          "x": 1,
+          "y": 1.3,
+          "z": 1
+        }
+      },
+      "audio": {
+        "source": {
+          "type": "oscillator",
+          "oscillator": {
+            "waveform": "sawtooth",
+            "frequency": 275
+          }
+        },
+        "volume": 0.35,
+        "radius": 35,
+        "loop": true
+      }
+    },
+    {
+      "id": "tree-002",
+      "prefab": "tree",
+      "transform": {
+        "position": {
+          "x": 230,
+          "y": 0,
+          "z": 20
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.5,
+          "z": 0,
+          "w": 0.866025
+        },
+        "scale": {
+          "x": 2,
+          "y": 1,
+          "z": 1.5
+        }
+      },
+      "audio": {
+        "source": {
+          "type": "oscillator",
+          "oscillator": {
+            "waveform": "square",
+            "frequency": 165
+          }
+        },
+        "volume": 0.25,
+        "radius": 20,
+        "loop": true
+      }
+    },
+    {
+      "id": "tree-001",
+      "prefab": "tree",
+      "transform": {
+        "position": {
+          "x": 50,
+          "y": 0,
+          "z": 120
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.707107,
+          "z": 0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "audio": {
+        "source": {
+          "type": "oscillator",
+          "oscillator": {
+            "waveform": "sine",
+            "frequency": 130
+          }
+        },
+        "volume": 0.5,
+        "radius": 50,
+        "loop": true
+      }
+    },
+    {
+      "id": "tree-005",
+      "prefab": "tree",
+      "transform": {
+        "position": {
+          "x": 20,
+          "y": 0,
+          "z": 180
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.130526,
+          "z": 0,
+          "w": 0.991445
+        },
+        "scale": {
+          "x": 1.1,
+          "y": 1.1,
+          "z": 1.1
+        }
+      },
+      "audio": {
+        "source": {
+          "type": "oscillator",
+          "oscillator": {
+            "waveform": "triangle",
+            "frequency": 392
+          }
+        },
+        "volume": 0.4,
+        "radius": 30,
+        "loop": true
+      }
+    },
+    {
+      "id": "tree-003",
+      "prefab": "tree",
+      "transform": {
+        "position": {
+          "x": 140,
+          "y": 0,
+          "z": 160
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.92388,
+          "z": 0,
+          "w": 0.382683
+        },
+        "scale": {
+          "x": 1.3,
+          "y": 1.5,
+          "z": 1.3
+        }
+      },
+      "audio": {
+        "source": {
+          "type": "oscillator",
+          "oscillator": {
+            "waveform": "sine",
+            "frequency": 196
+          }
+        },
+        "volume": 0.3,
+        "radius": 25,
+        "loop": true
+      }
+    },
+    {
+      "id": "tree-006",
+      "prefab": "tree",
+      "transform": {
+        "position": {
+          "x": 220,
+          "y": 0,
+          "z": 180
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1.4,
+          "y": 1.4,
+          "z": 1.4
+        }
+      },
+      "audio": {
+        "source": {
+          "type": "oscillator",
+          "oscillator": {
+            "waveform": "sawtooth",
+            "frequency": 247
+          }
+        },
+        "volume": 0.35,
+        "radius": 30,
+        "loop": true
+      }
+    },
+    {
+      "id": "tree-004",
+      "prefab": "tree",
+      "transform": {
+        "position": {
+          "x": 280,
+          "y": 0,
+          "z": 220
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.382683,
+          "z": 0,
+          "w": 0.92388
+        },
+        "scale": {
+          "x": 1.8,
+          "y": 1,
+          "z": 1.8
+        }
+      },
+      "audio": {
+        "source": {
+          "type": "oscillator",
+          "oscillator": {
+            "waveform": "triangle",
+            "frequency": 146
+          }
+        },
+        "volume": 0.25,
+        "radius": 25,
+        "loop": true
+      }
+    },
+    {
+      "id": "tree-007",
+      "prefab": "tree",
+      "transform": {
+        "position": {
+          "x": 350,
+          "y": 0,
+          "z": 100
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.707107,
+          "z": 0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1,
+          "y": 1.2,
+          "z": 1
+        }
+      },
+      "audio": {
+        "source": {
+          "type": "oscillator",
+          "oscillator": {
+            "waveform": "sine",
+            "frequency": 523.25
+          }
+        },
+        "volume": 0.4,
+        "radius": 35,
+        "loop": true
+      }
+    }
+  ]
+}

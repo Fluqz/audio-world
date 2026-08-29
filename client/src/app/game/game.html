@@ -1,0 +1,62 @@
+<div #canvasContainer class="canvas-container"></div>
+
+<section class="editor-toolbar" aria-label="Runtime controls">
+  <span class="editor-toolbar__title">Audio World</span>
+  <div class="editor-toolbar__modes" role="group" aria-label="Runtime mode">
+    <button type="button" [class.is-active]="mode === 'edit'" (click)="setMode('edit')">Edit</button>
+    <button type="button" [class.is-active]="mode === 'play'" (click)="setMode('play')">Play</button>
+  </div>
+  <span class="editor-toolbar__hint">{{ mode === 'edit' ? 'Top-down editor view' : 'Gameplay view' }}</span>
+</section>
+
+<aside class="prefab-library" [class.is-disabled]="mode !== 'edit'" aria-label="Prefab library">
+  <span class="prefab-library__title">Add object</span>
+  @for (prefab of prefabs; track prefab.path) {
+    <button
+      type="button"
+      [disabled]="mode !== 'edit'"
+      [class.is-active]="selectedPrefabPath === prefab.path"
+      (click)="selectPrefab(prefab.path)">
+      {{ prefab.name }}
+    </button>
+  }
+  @if (selectedPrefabPath) {
+    <span class="prefab-library__hint">Click ground to place</span>
+  }
+</aside>
+
+<aside class="inspector" [class.is-disabled]="mode !== 'edit'" aria-label="Inspector">
+  <span class="inspector__title">Inspector</span>
+  @if (selectedEntity; as entity) {
+    <label class="inspector__name">
+      Name
+      <input [disabled]="mode !== 'edit'" [value]="entity.name" (change)="updateName($any($event.target).value)">
+    </label>
+
+    <section class="transform-editor">
+      <span>Transform</span>
+      @for (field of ['position', 'rotation', 'scale']; track field) {
+        <div class="transform-editor__row">
+          <label>{{ field === 'position' ? 'Position' : field === 'rotation' ? 'Rotation °' : 'Scale' }}</label>
+          @for (axis of [0, 1, 2]; track axis) {
+            <input
+              type="number"
+              step="0.1"
+              [disabled]="mode !== 'edit'"
+              [value]="field === 'position' ? entity.position[axis] : field === 'rotation' ? entity.rotation[axis] : entity.scale[axis]"
+              (change)="updateTransform($any(field), $any(axis), $any($event.target).value)">
+          }
+        </div>
+      }
+    </section>
+
+    <section class="component-list">
+      <span>Components</span>
+      @for (component of entity.components; track component) {
+        <div>{{ component }}</div>
+      }
+    </section>
+  } @else {
+    <p class="inspector__empty">Select an object in the viewport.</p>
+  }
+</aside>
