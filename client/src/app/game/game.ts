@@ -2,6 +2,7 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  NgZone,
   OnDestroy,
   ViewChild
 } from '@angular/core';
@@ -21,6 +22,7 @@ export class GameComponent implements AfterViewInit, OnDestroy {
   private canvasContainer!: ElementRef<HTMLElement>;
 
   private game?: Game;
+  private readonly zone: NgZone;
   protected mode: RuntimeMode = 'edit';
   protected selectedPrefabPath?: string;
   protected selectedEntity?: EditorEntityData;
@@ -31,13 +33,23 @@ export class GameComponent implements AfterViewInit, OnDestroy {
     { name: 'Crystal', path: '/prefabs/crystal.json' },
   ];
 
+  constructor(zone: NgZone) {
+    this.zone = zone;
+  }
+
   ngAfterViewInit(): void {
 
     console.log('STARTING GAME', this.canvasContainer)
     this.game = new Game(this.canvasContainer.nativeElement);
-    this.game.onRuntimeModeChanged = (mode) => this.mode = mode;
-    this.game.editor.onPlacementModeChanged = (path) => this.selectedPrefabPath = path;
-    this.game.editor.onSelectionChanged = (entity) => this.selectedEntity = this.game?.getEditorEntity(entity);
+    this.game.onRuntimeModeChanged = (mode) => this.zone.run(() => {
+      this.mode = mode;
+    });
+    this.game.editor.onPlacementModeChanged = (path) => this.zone.run(() => {
+      this.selectedPrefabPath = path;
+    });
+    this.game.editor.onSelectionChanged = (entity) => this.zone.run(() => {
+      this.selectedEntity = this.game?.getEditorEntity(entity);
+    });
     this.game.init()
   }
 
