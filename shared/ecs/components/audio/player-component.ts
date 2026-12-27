@@ -35,10 +35,10 @@ export class PlayerComponent extends AudioSourceComponent {
         // Create a 3D panner
         this.panner = new Tone.Panner3D({
             panningModel: "HRTF",   // more realistic
-            refDistance: 5,
-            maxDistance: 100,
             distanceModel: 'linear',
-            rolloffFactor: 1.5, //.8,
+            refDistance: 1, // full volume within 1 world unit
+            maxDistance: 50, // silent at 20 units
+            rolloffFactor: 1, //.8,
         })
 
         this.player.connect(this.panner)
@@ -51,6 +51,6 @@ export class PlayerComponent extends AudioSourceComponent {
         this.player?.stop();
         this.player?.dispose();
 
-        this.volumeNode.dispose()
+        this.volumeNode?.dispose()
     }
 }

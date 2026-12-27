@@ -41,8 +41,9 @@ export class OscillatorComponent extends AudioSourceComponent {
         // Create a 3D panner
         this.panner = new Tone.Panner3D({
             panningModel: "HRTF",   // more realistic
-            distanceModel: "exponential", // controls volume falloff
-            maxDistance: 100,
+            distanceModel: 'linear',
+            refDistance: 0, // full volume within 1 world unit
+            maxDistance: 50, // silent at 20 units
             rolloffFactor: 1, //.8,
         })
 
@@ -56,6 +57,6 @@ export class OscillatorComponent extends AudioSourceComponent {
         this.oscillator?.stop();
         this.oscillator?.dispose();
 
-        this.volumeNode.dispose()
+        this.volumeNode?.dispose()
     }
 }
