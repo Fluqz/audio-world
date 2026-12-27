@@ -11,7 +11,7 @@
 **/bazel-out/
 *.tsbuildinfo
 
-**/prototype/
+**/prototypes/
 
 # Logs and runtime files
 *.log
