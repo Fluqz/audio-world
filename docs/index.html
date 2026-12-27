@@ -1,16 +1,61 @@
-<!doctype html>
-<html lang="en" data-beasties-container>
-  <head>
-    <meta charset="utf-8">
-    <title>Audio World</title>
-    <base href="/audio-world/">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <style>*{margin:0;padding:0;font-family:Courier New,Courier,monospace}</style><link rel="stylesheet" href="styles-N5MWP3X3.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-N5MWP3X3.css"></noscript></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Of Silence</title>
 
-  <body>
+    <style>
 
-    <app-root></app-root>
+        * { 
+            margin: 0px;
+            padding: 0px;
 
-  <script src="main-6TJCVL7T.js" type="module"></script></body>
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        #key-note {
+
+            position: absolute;
+            top: 0px;
+            left: 0px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        #mute {
+
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .hover:hover {
+
+            color: #00ff9d;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div id="key-note" class="hover"><span>C</span></div>
+    <div id="mute" class="hover"><span>M</span></div>
+    <div id="webGL"></div>
+
+    <script type="module" src="./bundle.js"></script>
+</body>
 </html>

@@ -11,6 +11,8 @@
 **/bazel-out/
 *.tsbuildinfo
 
+**/prototype/
+
 # Logs and runtime files
 *.log
 npm-debug.log*
